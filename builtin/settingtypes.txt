@@ -2035,6 +2035,18 @@ profiler_print_interval (Engine profiling data print interval) int 0 0
 
 [**Graphics] [client]
 
+#    Minimum distance of the far clip plane, in nodes: nothing farther than
+#    this or the viewing range, whichever is greater, is drawn. Map blocks are
+#    only drawn within the viewing range; this lets objects drawn by mods
+#    (distant terrain, say) be seen farther away.
+far_clip_distance (Far clip distance) int 2000 0 32000
+
+#    Distance at which the fog ends, in nodes, instead of at the viewing range.
+#    0 = at the viewing range.
+#
+#    Requires: enable_fog
+fog_distance (Fog distance) int 0 0 32000
+
 #    Enables debug and error-checking in the OpenGL driver.
 opengl_debug (OpenGL debug) bool false
 

@@ -3425,7 +3425,14 @@ void Game::updateFrame(ProfilerGraph *graph, RunStats *stats, f32 dtime,
 	if (draw_control->range_all && sky->getFogDistance() < 0) {
 		runData.fog_range = FOG_RANGE_ALL;
 	} else {
-		runData.fog_range = draw_control->wanted_range * BS;
+		// the fog_distance setting, else the viewing range (both capped by
+		// the server's fog distance)
+		f32 fog = g_settings->getFloat("fog_distance");
+		if (fog <= 0)
+			fog = draw_control->wanted_range;
+		else if (sky->getFogDistance() >= 0)
+			fog = MYMIN(fog, sky->getFogDistance());
+		runData.fog_range = fog * BS;
 	}
 
 	/*

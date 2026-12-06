@@ -584,7 +584,8 @@ void Camera::updateViewingRange()
 		m_cameranode->setFarValue(100000.0);
 		return;
 	}
-	m_cameranode->setFarValue(std::fmax(2000, m_draw_control.wanted_range) * BS);
+	m_cameranode->setFarValue(std::fmax(g_settings->getFloat("far_clip_distance"),
+		m_draw_control.wanted_range) * BS);
 }
 
 void Camera::setDigging(s32 button)
