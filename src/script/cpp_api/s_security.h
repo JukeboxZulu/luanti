@@ -93,6 +93,10 @@ protected:
 	// Ready-made implementation of `checkPathInternal` suitable for server-related uses
 	static bool checkPathWithGamedef(lua_State *L, const std::string &abs_path,
 		bool write_required, bool *write_allowed);
+	// The same without touching a Lua state: safe from other threads (async
+	// workers check paths through their parent environment)
+	static bool checkPathWithGamedef(IGameDef *gamedef, const std::string &abs_path,
+		bool write_required, bool *write_allowed);
 
 private:
 	static int getThread(lua_State *L);

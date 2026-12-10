@@ -869,9 +869,15 @@ bool ScriptApiSecurity::checkPath(lua_State *L, const char *path,
 bool ScriptApiSecurity::checkPathWithGamedef(lua_State *L,
 	const std::string &abs_path, const bool write_required, bool *write_allowed)
 {
+	return checkPathWithGamedef(ModApiBase::getGameDef(L), abs_path,
+		write_required, write_allowed);
+}
+
+bool ScriptApiSecurity::checkPathWithGamedef(IGameDef *gamedef,
+	const std::string &abs_path, const bool write_required, bool *write_allowed)
+{
 	std::string str;  // Transient
 
-	auto *gamedef = ModApiBase::getGameDef(L);
 	if (!gamedef)
 		return false;
 
