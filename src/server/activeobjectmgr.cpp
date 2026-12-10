@@ -185,7 +185,7 @@ void ActiveObjectMgr::getAddedActiveObjectsAroundPos(
 			// Discard if too far
 			if (distance_f > player_radius && player_radius != 0)
 				continue;
-		} else if (distance_f > radius)
+		} else if (distance_f > radius && !object->m_far_visible)
 			continue;
 
 		if (!object->isEffectivelyObservedBy(player_name))

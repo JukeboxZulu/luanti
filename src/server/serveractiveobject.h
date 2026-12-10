@@ -235,6 +235,10 @@ public:
 	*/
 	v3s16 m_static_block = v3s16(1337,1337,1337);
 
+	// Sent to clients at any distance, and not unloaded with its block
+	// (entities only; set_far_visible).
+	bool m_far_visible = false;
+
 	// Names of players to whom the object is to be sent, not considering parents.
 	using Observers = std::optional<std::unordered_set<std::string>>;
 	Observers m_observers;

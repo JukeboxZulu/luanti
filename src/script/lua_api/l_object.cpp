@@ -1083,6 +1083,18 @@ int ObjectRef::l_get_properties(lua_State *L)
 	return 1;
 }
 
+// set_far_visible(self, bool)
+int ObjectRef::l_set_far_visible(lua_State *L)
+{
+	GET_ENV_PTR_NO_MAP_LOCK;
+	ObjectRef *ref = checkObject<ObjectRef>(L, 1);
+	ServerActiveObject *sao = getobject(ref);
+	if (sao == nullptr)
+		throw LuaError("Invalid ObjectRef");
+	sao->m_far_visible = readParam<bool>(L, 2);
+	return 0;
+}
+
 // set_observers(self, observers)
 int ObjectRef::l_set_observers(lua_State *L)
 {
@@ -3140,6 +3152,7 @@ luaL_Reg ObjectRef::methods[] = {
 	luamethod(ObjectRef, set_nametag_attributes),
 	luamethod(ObjectRef, get_nametag_attributes),
 	luamethod(ObjectRef, set_observers),
+	luamethod(ObjectRef, set_far_visible),
 	luamethod(ObjectRef, get_observers),
 	luamethod(ObjectRef, get_effective_observers),
 

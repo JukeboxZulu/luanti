@@ -1290,7 +1290,7 @@ void ServerEnvironment::getRemovedActiveObjects(PlayerSAO *playersao, s16 radius
 		f32 distance_f = object->getBasePosition().getDistanceFrom(playersao->getBasePosition());
 		bool in_range = object->getType() == ACTIVEOBJECT_TYPE_PLAYER
 			? distance_f <= player_radius_f || player_radius_f == 0
-			: distance_f <= radius_f;
+			: distance_f <= radius_f || object->m_far_visible;
 
 		if (!in_range || !object->isEffectivelyObservedBy(player_name))
 			removed_objects.emplace_back(false, id); // out of range or not observed anymore

@@ -9467,6 +9467,9 @@ child will follow movement and rotation of that bone.
       left unchanged.
     * See [Object properties](#object-properties).
 * `get_properties()`: returns a table of all object properties
+* `set_far_visible(bool)`: an entity sent to clients at any distance (not
+  only within `active_object_send_range_blocks`) and not unloaded when its
+  mapblock is, until removed (not saved). Default `false`.
 * `set_observers(observers)`: sets observers (players this object is sent to)
     * If `observers` is `nil`, the object's observers are "unmanaged":
       The object is sent to all players as governed by server settings. This is the default.

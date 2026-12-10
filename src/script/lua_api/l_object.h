@@ -171,6 +171,9 @@ private:
 	// set_observers(self, observers)
 	static int l_set_observers(lua_State *L);
 
+	// set_far_visible(self, bool)
+	static int l_set_far_visible(lua_State *L);
+
 	// get_observers(self)
 	static int l_get_observers(lua_State *L);
 
