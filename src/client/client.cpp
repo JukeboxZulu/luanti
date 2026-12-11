@@ -434,6 +434,30 @@ void Client::step(float dtime)
 	ReceiveAll();
 
 	/*
+		Drop meshes no object uses any more (the cache holds the only
+		reference; they're loaded again from the media if needed). Otherwise
+		every mesh ever shown stays until the game ends: with mods that show
+		many short-lived meshes (distant terrain), gigabytes.
+	*/
+	m_mesh_cache_timer += dtime;
+	if (m_mesh_cache_timer >= 5.0f) {
+		m_mesh_cache_timer = 0.0f;
+		auto &cache = m_rendering_engine->get_scene_manager()->getMeshCache();
+		size_t dropped = 0;
+		for (auto it = cache.begin(); it != cache.end(); ) {
+			if (it->second && it->second->getReferenceCount() == 1) {
+				it = cache.erase(it);
+				dropped++;
+			} else {
+				++it;
+			}
+		}
+		if (dropped > 0)
+			infostream << "Client: dropped " << dropped << " unused meshes, "
+				<< cache.size() << " left" << std::endl;
+	}
+
+	/*
 		Packet counter
 	*/
 	{
