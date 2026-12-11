@@ -906,8 +906,11 @@ void GenericCAO::updateLight(u32 day_night_ratio)
 			pos_ok = true;
 		}
 	}
-	if (!pos_ok)
-		light_at_pos = LIGHT_SUN;
+	if (!pos_ok) {
+		// No map here: light it like a sunlit node. (LIGHT_SUN is a light
+		// level; the samples above are decoded to 0..255 per bank.)
+		light_at_pos = decode_light(LIGHT_SUN) | (decode_light(0) << 8);
+	}
 
 	video::SColor light;
 
